@@ -96,7 +96,7 @@ export function LegalPage({ content, page }: { content: Content; page: LegalName
           </Link>
         </article>
       </main>
-      <Footer content={content} />
+      <Footer content={content} page={page} />
     </>
   );
 }
