@@ -60,6 +60,8 @@ export const en: Content = {
       "Screenshot of the driver app: Ahmad sees his route CX136, the plate of his van and the button to scan the QR code.",
   },
 
+  carriers: { label: "For delivery companies that drive for" },
+
   problem: {
     title: "Right now, everything is in a different place",
     lead: "A spreadsheet for the week, WhatsApp for the rest and a folder of paper. Here is what changes.",
@@ -241,6 +243,8 @@ export const en: Content = {
     of: "of",
     plus: "plus",
     missing: "Amount to fill in",
+    from: "from",
+    vatNote: "Starting prices, excluding VAT. You hear your exact price in the demo.",
     cards: [
       {
         title: "Fixed amount",
@@ -270,7 +274,7 @@ export const en: Content = {
       },
       {
         title: "AI credit",
-        unit: "as you use it",
+        unit: "per {docs} documents, top up whenever you want",
         text: "For reading documents and statements.",
         listTitle: "The AI reads",
         items: [
@@ -388,15 +392,18 @@ export const en: Content = {
 
   legalPages: {
     back: "Back to the homepage",
-    placeholderLabel: "To fill in",
-    privacy: {
-      title: "Privacy statement",
-      text: "The privacy statement of CargoAI goes here. Replace this text before the site goes live, or set your own address with NEXT_PUBLIC_PRIVACY_URL_EN.",
+    updated: "Last updated:",
+    draftTitle: "Draft",
+    draftText:
+      "This text is a draft, written from what this website and CargoAI do. Have it checked by a lawyer before the site goes live.",
+    missing: {
+      company: "company name to fill in",
+      address: "address to fill in",
+      kvk: "Chamber of Commerce number to fill in",
+      email: "email address to fill in",
     },
-    terms: {
-      title: "Terms and conditions",
-      text: "The terms and conditions of CargoAI go here. Replace this text before the site goes live, or set your own address with NEXT_PUBLIC_TERMS_URL_EN.",
-    },
+    privacy: { title: "Privacy statement" },
+    terms: { title: "Terms and conditions" },
   },
 
   notFound: { title: "This page does not exist", text: "Check the address or go back to the homepage." },

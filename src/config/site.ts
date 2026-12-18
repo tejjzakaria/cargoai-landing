@@ -1,11 +1,11 @@
 import { paths, type Lang } from "./pages";
 
-/** Settings that differ per environment. See .env.example for what each one does. */
+/** The site's address and contact details. Each can be changed with a setting, see .env.example. */
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-  loginUrl: process.env.NEXT_PUBLIC_LOGIN_URL || null,
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || null,
-  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || null,
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://opscargo.ai",
+  loginUrl: process.env.NEXT_PUBLIC_LOGIN_URL || "https://app.opscargo.ai",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@opscargo.ai",
+  contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+31 6 25524463",
 };
 
 /** Where the privacy statement and the terms are: the address from the settings, or our own placeholder page. */

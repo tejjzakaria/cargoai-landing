@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { SimplePage } from "@/components/simple-page";
+import { LegalPage, legalMetadata } from "@/components/legal-page";
 import { en } from "@/content/en";
-import { addresses } from "@/lib/metadata";
 
-const { title, text } = en.legalPages.privacy;
-
-export const metadata: Metadata = { title, alternates: addresses(en, "privacy"), robots: { index: false } };
+export const metadata = legalMetadata(en, "privacy");
 
 export default function PrivacyPage() {
-  return <SimplePage content={en} page="privacy" title={title} text={text} placeholder />;
+  return <LegalPage content={en} page="privacy" />;
 }

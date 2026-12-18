@@ -8,7 +8,58 @@ export type DemoState = {
   errors: DemoErrors;
 };
 
-/** Checks the request and sends it as JSON to DEMO_FORM_ENDPOINT. Only says "sent" when that address accepted it. */
+type Request = DemoValues & { language: "nl" | "en" };
+
+/** Sends the request as an email through Resend (https://resend.com). */
+async function sendEmail(request: Request, key: string) {
+  const to = process.env.DEMO_FORM_TO || "hello@opscargo.ai";
+  const from = process.env.DEMO_FORM_FROM || "CargoAI website <website@opscargo.ai>";
+  const lines = [
+    `Naam: ${request.name}`,
+    `Bedrijf: ${request.company}`,
+    `E-mail: ${request.email}`,
+    `Telefoon: ${request.phone}`,
+    `Aantal chauffeurs: ${request.drivers}`,
+    `Taal van de site: ${request.language === "en" ? "Engels" : "Nederlands"}`,
+    "",
+    "Bericht:",
+    request.message || "(geen bericht)",
+  ];
+  // RESEND_API_URL only exists so the form can be tested against a local stand-in.
+  const response = await fetch(process.env.RESEND_API_URL || "https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: request.email,
+      subject: `Demo-aanvraag: ${request.company} (${request.drivers} chauffeurs)`,
+      text: lines.join("\n"),
+    }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`Resend answered ${response.status}: ${(await response.text()).slice(0, 200)}`);
+}
+
+/** Sends the request as JSON to an address of your own, such as a Zapier, Make or n8n webhook. */
+async function sendJson(request: Request, endpoint: string) {
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      ...(process.env.DEMO_FORM_TOKEN ? { Authorization: `Bearer ${process.env.DEMO_FORM_TOKEN}` } : {}),
+    },
+    body: JSON.stringify(request),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) throw new Error(`status ${response.status}`);
+}
+
+/**
+ * Checks the request and sends it: by email when RESEND_API_KEY is set, and/or as JSON to DEMO_FORM_ENDPOINT.
+ * Only says "sent" when every address that is set accepted it.
+ */
 export async function requestDemo(_previous: DemoState, form: FormData): Promise<DemoState> {
   const values = readDemo(form);
 
@@ -18,24 +69,17 @@ export async function requestDemo(_previous: DemoState, form: FormData): Promise
   const errors = validateDemo(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", values, errors };
 
+  const request: Request = { ...values, language: form.get("language") === "en" ? "en" : "nl" };
+  const key = process.env.RESEND_API_KEY;
   const endpoint = process.env.DEMO_FORM_ENDPOINT;
-  if (!endpoint) {
-    console.error("Demo request not sent: DEMO_FORM_ENDPOINT is not set (see .env.example).");
+  if (!key && !endpoint) {
+    console.error("Demo request not sent: set RESEND_API_KEY or DEMO_FORM_ENDPOINT (see .env.example).");
     return { status: "failed", values, errors: {} };
   }
 
   try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        ...(process.env.DEMO_FORM_TOKEN ? { Authorization: `Bearer ${process.env.DEMO_FORM_TOKEN}` } : {}),
-      },
-      body: JSON.stringify({ ...values, language: form.get("language") === "en" ? "en" : "nl" }),
-      signal: AbortSignal.timeout(10_000),
-    });
-    if (!response.ok) throw new Error(`status ${response.status}`);
+    if (key) await sendEmail(request, key);
+    if (endpoint) await sendJson(request, endpoint);
   } catch (error) {
     console.error("Demo request not sent:", error instanceof Error ? error.message : "unknown error");
     return { status: "failed", values, errors: {} };

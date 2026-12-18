@@ -21,6 +21,7 @@ npm run dev
 | Colours, type and motion | `src/app/globals.css` |
 | The animated light (curtain and horizon) | `src/components/light.tsx` |
 | Supplied logo files | `public/brand/`, `src/app/icon.svg`, `src/app/apple-icon.png` |
+| Carrier logos (white versions for the dark page) | `public/carriers/`, shown by `src/components/sections/carriers.tsx` |
 
 Both text files have the same shape. A text that is added to one and forgotten in the other stops the build.
 Each file also holds its own section addresses (`/#prijzen`, `/en#pricing`), under `sections`.
@@ -29,14 +30,20 @@ Each file also holds its own section addresses (`/#prijzen`, `/en#pricing`), und
 
 Copy `.env.example` to `.env.local`.
 
-- `DEMO_FORM_ENDPOINT`: the address the demo form sends to. The server sends a JSON `POST` with `name`, `company`,
-  `email`, `phone`, `drivers`, `message` and `language`. Any 2xx answer counts as sent. While this is empty, visitors
-  see the error message.
-- `DEMO_FORM_TOKEN`: optional, sent as a bearer token.
-- `NEXT_PUBLIC_*`: site address, sign-in link, contact details and legal pages. These are read at build time, so
-  rebuild after changing them.
+- `RESEND_API_KEY`: sends each demo request as an email through [Resend](https://resend.com), to `DEMO_FORM_TO`
+  (default `hello@opscargo.ai`) from `DEMO_FORM_FROM` (default `website@opscargo.ai`). Verify the domain opscargo.ai
+  at Resend first. Replying to the email answers the visitor.
+- `DEMO_FORM_ENDPOINT`: optional, also or instead sends the request as JSON to an address of your own (Zapier, Make,
+  n8n). Fields: `name`, `company`, `email`, `phone`, `drivers`, `message` and `language`. Any 2xx answer counts as sent.
+  `DEMO_FORM_TOKEN` is sent along as a bearer token. With neither setting, visitors see the error message.
+- `NEXT_PUBLIC_*`: site address, sign-in link, contact details and legal pages. The real values are the defaults, so
+  these are only needed to change them. They are read at build time, so rebuild after changing them.
+- Prices: `src/config/prices.ts`.
+- opscargo.nl and the www addresses forward to opscargo.ai (`next.config.ts`). Point all domains at the same hosting.
 
 ## Before going live
 
-- Fill in the settings above. Missing contact details and the sign-in link show as "Nog invullen" in the footer.
-- Replace the placeholder text on `/privacy`, `/voorwaarden`, `/en/privacy` and `/en/terms`, or point to other addresses.
+- Set `RESEND_API_KEY` at the hosting, and verify opscargo.ai at Resend.
+- Have a lawyer check the draft privacy statement and terms in `src/content/legal/`, fill in the company name, address
+  and KvK number in `src/config/company.ts`, and set `legalTextsChecked` there to `true`. That removes the "draft"
+  notice and lets search engines list the pages.

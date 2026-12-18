@@ -62,6 +62,8 @@ export const nl = {
       "Schermafbeelding van de chauffeursapp: Ahmad ziet zijn route CX136, het kenteken van zijn bus en de knop om de QR-code te scannen.",
   },
 
+  carriers: { label: "Voor bezorgbedrijven die rijden voor" },
+
   problem: {
     title: "Nu staat alles op een andere plek",
     lead: "Een spreadsheet voor de week, WhatsApp voor de rest en een map met papier. Dit verandert er.",
@@ -239,6 +241,8 @@ export const nl = {
     of: "van",
     plus: "plus",
     missing: "Bedrag in te vullen",
+    from: "vanaf",
+    vatNote: "Vanaf-prijzen, exclusief btw. Wat je precies betaalt, hoor je in de demo.",
     cards: [
       {
         title: "Vast bedrag",
@@ -268,7 +272,7 @@ export const nl = {
       },
       {
         title: "AI-tegoed",
-        unit: "naar gebruik",
+        unit: "per {docs} documenten, bij te kopen wanneer je wilt",
         text: "Voor het lezen van documenten en afrekeningen.",
         listTitle: "De AI leest",
         items: [
@@ -389,15 +393,18 @@ export const nl = {
 
   legalPages: {
     back: "Terug naar de homepage",
-    placeholderLabel: "Nog invullen",
-    privacy: {
-      title: "Privacyverklaring",
-      text: "Hier komt de privacyverklaring van CargoAI. Vervang deze tekst voordat de site live gaat, of stel een eigen adres in met NEXT_PUBLIC_PRIVACY_URL.",
+    updated: "Laatst bijgewerkt:",
+    draftTitle: "Concept",
+    draftText:
+      "Deze tekst is een concept, geschreven op basis van wat deze website en CargoAI doen. Laat hem nakijken door een jurist voordat de site live gaat.",
+    missing: {
+      company: "bedrijfsnaam in te vullen",
+      address: "adres in te vullen",
+      kvk: "KvK-nummer in te vullen",
+      email: "e-mailadres in te vullen",
     },
-    terms: {
-      title: "Algemene voorwaarden",
-      text: "Hier komen de algemene voorwaarden van CargoAI. Vervang deze tekst voordat de site live gaat, of stel een eigen adres in met NEXT_PUBLIC_TERMS_URL.",
-    },
+    privacy: { title: "Privacyverklaring" },
+    terms: { title: "Algemene voorwaarden" },
   },
 
   notFound: { title: "Deze pagina bestaat niet", text: "Controleer het adres of ga terug naar de homepage." },

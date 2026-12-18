@@ -1,6 +1,7 @@
 import type { Content } from "@/content";
 import { Footer } from "./footer";
 import { Ai } from "./sections/ai";
+import { Carriers } from "./sections/carriers";
 import { Day } from "./sections/day";
 import { Demo } from "./sections/demo";
 import { DriverApp } from "./sections/driver-app";
@@ -19,6 +20,7 @@ export function HomePage({ content }: { content: Content }) {
       <SiteHeader content={content} page="home" />
       <main id="main">
         <Hero content={content} />
+        <Carriers content={content} />
         <Problem content={content} />
         <Day content={content} />
         <Office content={content} />

@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { SimplePage } from "@/components/simple-page";
+import { LegalPage, legalMetadata } from "@/components/legal-page";
 import { nl } from "@/content/nl";
-import { addresses } from "@/lib/metadata";
 
-const { title, text } = nl.legalPages.terms;
-
-export const metadata: Metadata = { title, alternates: addresses(nl, "terms"), robots: { index: false } };
+export const metadata = legalMetadata(nl, "terms");
 
 export default function TermsPage() {
-  return <SimplePage content={nl} page="terms" title={title} text={text} placeholder />;
+  return <LegalPage content={nl} page="terms" />;
 }

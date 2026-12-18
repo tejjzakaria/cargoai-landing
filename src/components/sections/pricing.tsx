@@ -1,12 +1,6 @@
-import {
-  Check,
-  LayoutDashboard,
-  Plus,
-  ScanText,
-  UsersRound,
-} from "lucide-react";
+import { Check, LayoutDashboard, Plus, ScanText, UsersRound } from "lucide-react";
 import type { CSSProperties } from "react";
-import { exampleDrivers, prices } from "@/config/prices";
+import { aiBundleDocuments, exampleDrivers, prices } from "@/config/prices";
 import type { Content } from "@/content";
 import { LitButton } from "../lit-button";
 
@@ -32,22 +26,11 @@ function Missing({ children }: { children: string }) {
 }
 
 /** An amount from the settings, or a marked place for it. */
-function Amount({
-  value,
-  locale,
-  missing,
-}: {
-  value: number | null;
-  locale: string;
-  missing: string;
-}) {
+function Amount({ value, locale, missing, from }: { value: number | null; locale: string; missing: string; from: string }) {
   if (value === null) {
     return (
       <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <span
-          aria-hidden="true"
-          className="font-display text-[2.5rem] leading-none text-haze"
-        >
+        <span aria-hidden="true" className="font-display text-[2.5rem] leading-none text-haze">
           € –
         </span>
         <Missing>{missing}</Missing>
@@ -55,8 +38,9 @@ function Amount({
     );
   }
   return (
-    <span className="font-display text-[2.5rem] leading-none tracking-tight">
-      {euro(value, locale)}
+    <span className="flex items-baseline gap-2.5">
+      <span className="text-[0.9375rem] text-haze">{from}</span>
+      <span className="font-display text-[2.5rem] leading-none tracking-tight">{euro(value, locale)}</span>
     </span>
   );
 }
@@ -65,10 +49,7 @@ export function Pricing({ content }: { content: Content }) {
   const t = content.pricing;
   const amounts = [prices.base, prices.perDriver, prices.aiCredit];
   const n = (text: string) => text.replace("{n}", String(exampleDrivers));
-  const total =
-    prices.base !== null && prices.perDriver !== null
-      ? prices.base + exampleDrivers * prices.perDriver
-      : null;
+  const total = prices.base !== null && prices.perDriver !== null ? prices.base + exampleDrivers * prices.perDriver : null;
   const value = (amount: number | null) =>
     amount === null ? (
       <>
@@ -96,17 +77,11 @@ export function Pricing({ content }: { content: Content }) {
           />
 
           {/* Three cards, added up: the plus discs sit in the gaps between them */}
-          <ol
-            role="list"
-            className="relative grid gap-6 lg:grid-cols-3 lg:gap-y-0"
-          >
+          <ol role="list" className="relative grid gap-6 lg:grid-cols-3 lg:gap-y-0">
             {t.cards.map((card, i) => {
               const Icon = icons[i];
               return (
-                <li
-                  key={card.title}
-                  className="relative flex lg:row-span-3 lg:grid lg:grid-rows-subgrid"
-                >
+                <li key={card.title} className="relative flex lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                   {i > 0 && (
                     <span className="absolute top-0 left-1/2 z-10 grid size-11 -translate-x-1/2 -translate-y-[calc(50%+0.75rem)] place-items-center rounded-full bg-bright text-navy shadow-[0_0_0_6px_#06151e,0_0_30px_rgb(52_222_196/0.7)] lg:top-1/2 lg:left-0 lg:-translate-x-[calc(50%+0.75rem)] lg:-translate-y-1/2">
                       <Plus aria-hidden className="size-5" strokeWidth={2.75} />
@@ -128,38 +103,23 @@ export function Pricing({ content }: { content: Content }) {
                         </span>
                       </div>
 
-                      <h3 className="mt-6 text-[1.375rem] leading-snug font-semibold">
-                        {card.title}
-                      </h3>
+                      <h3 className="mt-6 text-[1.375rem] leading-snug font-semibold">{card.title}</h3>
                       <p className="mt-2 text-haze">{card.text}</p>
                     </div>
 
                     <div className="mt-6 border-y border-pale/12 py-6">
-                      <Amount
-                        value={amounts[i]}
-                        locale={content.locale}
-                        missing={t.missing}
-                      />
+                      <Amount value={amounts[i]} locale={content.locale} missing={t.missing} from={t.from} />
                       <p className="mt-3 text-[0.9375rem] text-haze">
-                        {card.unit}
+                        {card.unit.replace("{docs}", aiBundleDocuments.toLocaleString(content.locale.replace("_", "-")))}
                       </p>
                     </div>
 
                     <div>
-                      <p className="mt-6 text-[0.9375rem] font-semibold text-pale">
-                        {card.listTitle}
-                      </p>
+                      <p className="mt-6 text-[0.9375rem] font-semibold text-pale">{card.listTitle}</p>
                       <ul role="list" className="mt-4 grid gap-3">
                         {card.items.map((item) => (
-                          <li
-                            key={item}
-                            className="flex gap-3 text-[0.9375rem] leading-snug"
-                          >
-                            <Check
-                              aria-hidden
-                              className="mt-0.5 size-4 shrink-0 text-bright"
-                              strokeWidth={3}
-                            />
+                          <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug">
+                            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-bright" strokeWidth={3} />
                             {item}
                           </li>
                         ))}
@@ -174,29 +134,15 @@ export function Pricing({ content }: { content: Content }) {
           {/* The sum for one company size, next to the way to get the real price */}
           <div className="glass relative mt-6 grid gap-10 rounded-[1.75rem] bg-panel/85 p-7 sm:p-9 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
             <div>
-              <p className="text-[0.9375rem] font-semibold text-bright">
-                {t.example.title}
-              </p>
-              <h3 className="mt-2 text-[1.375rem] leading-snug font-semibold">
-                {n(t.example.lead)}
-              </h3>
+              <p className="text-[0.9375rem] font-semibold text-bright">{t.example.title}</p>
+              <h3 className="mt-2 text-[1.375rem] leading-snug font-semibold">{n(t.example.lead)}</h3>
               <dl className="mt-6 border-t border-pale/12 tabular-nums">
                 {[
                   [t.example.base, value(prices.base)],
-                  [
-                    n(t.example.drivers),
-                    value(
-                      prices.perDriver === null
-                        ? null
-                        : exampleDrivers * prices.perDriver,
-                    ),
-                  ],
+                  [n(t.example.drivers), value(prices.perDriver === null ? null : exampleDrivers * prices.perDriver)],
                   [t.example.ai, t.example.aiValue],
                 ].map(([label, amount], i) => (
-                  <div
-                    key={i}
-                    className="flex items-baseline justify-between gap-6 border-b border-pale/12 py-3.5"
-                  >
+                  <div key={i} className="flex items-baseline justify-between gap-6 border-b border-pale/12 py-3.5">
                     <dt className="text-haze">{label}</dt>
                     <dd className="text-right font-semibold">{amount}</dd>
                   </div>
@@ -207,11 +153,15 @@ export function Pricing({ content }: { content: Content }) {
                     {total === null ? (
                       <Missing>{t.missing}</Missing>
                     ) : (
-                      euro(total, content.locale)
+                      <span className="flex items-baseline gap-2.5">
+                        <span className="font-sans text-[0.9375rem] text-haze">{t.from}</span>
+                        {euro(total, content.locale)}
+                      </span>
                     )}
                   </dd>
                 </div>
               </dl>
+              <p className="mt-4 text-[0.9375rem] text-haze">{t.vatNote}</p>
             </div>
             <div className="flex flex-col items-start gap-7 lg:items-center lg:text-center">
               <p className="lead max-w-[30ch]">{t.text}</p>
