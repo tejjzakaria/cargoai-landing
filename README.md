@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CargoAI landing page
 
-## Getting Started
-
-First, run the development server:
+Landing page in Dutch (`/`) and English (`/en`) for CargoAI. Next.js (App Router), React, TypeScript and Tailwind CSS 4.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+|---|---|
+| All text, including the drawn examples and the descriptions of the screenshots | `src/content/nl.ts` and `src/content/en.ts` |
+| Addresses of every page in both languages | `src/config/pages.ts` |
+| The pages themselves | `src/app/(nl)/`, `src/app/(en)/en/` |
+| Links and contact details (from environment variables) | `src/config/site.ts` |
+| Page sections, in page order | `src/components/home-page.tsx`, `src/components/sections/` |
+| Screenshots of CargoAI (cropped, demo data only) | `src/assets/screens/`, shown with `src/components/screens/shots.tsx` |
+| Drawn examples: the fine letter and the pay calculation | `src/components/screens/documents.tsx` |
+| Colours, type and motion | `src/app/globals.css` |
+| The animated light (curtain and horizon) | `src/components/light.tsx` |
+| Supplied logo files | `public/brand/`, `src/app/icon.svg`, `src/app/apple-icon.png` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Both text files have the same shape. A text that is added to one and forgotten in the other stops the build.
+Each file also holds its own section addresses (`/#prijzen`, `/en#pricing`), under `sections`.
 
-## Learn More
+## Settings
 
-To learn more about Next.js, take a look at the following resources:
+Copy `.env.example` to `.env.local`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `DEMO_FORM_ENDPOINT`: the address the demo form sends to. The server sends a JSON `POST` with `name`, `company`,
+  `email`, `phone`, `drivers`, `message` and `language`. Any 2xx answer counts as sent. While this is empty, visitors
+  see the error message.
+- `DEMO_FORM_TOKEN`: optional, sent as a bearer token.
+- `NEXT_PUBLIC_*`: site address, sign-in link, contact details and legal pages. These are read at build time, so
+  rebuild after changing them.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Before going live
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Fill in the settings above. Missing contact details and the sign-in link show as "Nog invullen" in the footer.
+- Replace the placeholder text on `/privacy`, `/voorwaarden`, `/en/privacy` and `/en/terms`, or point to other addresses.
