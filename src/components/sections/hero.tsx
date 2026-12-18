@@ -49,7 +49,7 @@ export function Hero({ content }: { content: Content }) {
             </Laptop>
           </div>
           <div className="absolute right-0 -bottom-14 text-[0.5625rem] sm:text-[0.625rem] lg:text-[clamp(0.6875rem,0.95vw,0.875rem)]">
-            <PhoneShot src={today} alt={hero.phoneAlt} sizes="280px" />
+            <PhoneShot src={today} alt={hero.phoneAlt} sizes="280px" first />
           </div>
         </div>
       </div>
