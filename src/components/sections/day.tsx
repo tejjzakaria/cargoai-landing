@@ -44,7 +44,7 @@ export function Day({ content }: { content: Content }) {
                 <span className="hex absolute size-[38%] bg-bright" />
               </span>
               <div className="lg:mt-5">
-                <p className="text-[0.9375rem] leading-snug font-medium text-bright">{step.time}</p>
+                <p className="text-[0.9375rem] leading-snug font-medium text-accent">{step.time}</p>
                 <h3 className="mt-1 text-xl leading-tight font-semibold text-balance">{step.title}</h3>
                 <p className="mt-1 text-[0.9375rem] leading-snug font-medium">{step.who}</p>
                 <p className="mt-2 text-[0.9375rem] leading-normal text-haze">{step.text}</p>

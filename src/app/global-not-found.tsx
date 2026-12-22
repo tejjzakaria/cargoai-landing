@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Logo } from "@/components/logo";
+import { themeScript } from "@/components/theme-switch";
 import { paths } from "@/config/pages";
 import { contents } from "@/content";
 import { fonts } from "@/lib/fonts";
@@ -12,11 +13,14 @@ export const metadata: Metadata = { title: `${nl.notFound.title} | CargoAI`, des
 /** An unknown address does not tell which language someone reads, so this page has both. */
 export default function GlobalNotFound() {
   return (
-    <html lang="nl" className={`${fonts} antialiased`}>
+    <html lang="nl" className={`${fonts} antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <main className="wrap flex min-h-svh flex-col justify-center gap-12 py-16">
           <div>
-            <Logo on="dark" priority />
+            <Logo on="auto" priority />
           </div>
           <div className="grid gap-12 md:grid-cols-2">
             {[nl, en].map((content, i) => {

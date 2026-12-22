@@ -16,7 +16,7 @@ function Wires() {
         return (
           <g key={y}>
             <path d={d} stroke="rgb(52 222 196 / 0.35)" strokeWidth="0.09" />
-            <path d={d} pathLength={1} stroke="#d8fffa" strokeWidth="0.15" className="pulse" style={{ "--wait": `${i * 260}ms` } as CSSProperties} />
+            <path d={d} pathLength={1} stroke="var(--color-glow)" strokeWidth="0.15" className="pulse" style={{ "--wait": `${i * 260}ms` } as CSSProperties} />
             <circle cx="0" cy={y} r="0.24" fill="#34dec4" />
             <circle cx="9" cy={to[i]} r="0.24" fill="#34dec4" />
           </g>
@@ -39,7 +39,7 @@ export function Ai({ content }: { content: Content }) {
         <div className="relative mt-12 md:mt-16">
           <div
             aria-hidden="true"
-            className="absolute -inset-x-[12%] -inset-y-24 bg-[radial-gradient(45%_50%_at_62%_52%,rgb(20_184_166/0.36),transparent),radial-gradient(40%_45%_at_25%_60%,rgb(4_60_93/0.8),transparent)]"
+            className="absolute -inset-x-[12%] -inset-y-24 bg-[radial-gradient(45%_50%_at_62%_52%,rgb(20_184_166/0.36),transparent),radial-gradient(40%_45%_at_25%_60%,rgb(4_60_93/0.8),transparent)] light:bg-[radial-gradient(45%_50%_at_62%_52%,rgb(52_222_196/0.22),transparent)]"
           />
           <ol
             role="list"

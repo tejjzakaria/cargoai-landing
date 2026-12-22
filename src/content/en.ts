@@ -40,6 +40,7 @@ export const en: Content = {
     open: "Open menu",
     close: "Close menu",
     language: "Language",
+    theme: { toLight: "Switch to light theme", toDark: "Switch to dark theme", light: "Light theme", dark: "Dark theme" },
     links: [
       { label: "Features", section: "office" },
       { label: "Driver app", section: "app" },

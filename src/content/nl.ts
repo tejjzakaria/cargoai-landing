@@ -42,6 +42,7 @@ export const nl = {
     open: "Menu openen",
     close: "Menu sluiten",
     language: "Taal",
+    theme: { toLight: "Licht thema aanzetten", toDark: "Donker thema aanzetten", light: "Licht thema", dark: "Donker thema" },
     links: [
       { label: "Functies", section: "office" },
       { label: "Chauffeursapp", section: "app" },

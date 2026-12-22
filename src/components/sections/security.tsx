@@ -23,7 +23,7 @@ export function Security({ content }: { content: Content }) {
                   <stop offset="1" stopColor="#14b8a6" stopOpacity="0" />
                 </radialGradient>
                 <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
-                  <stop stopColor="#d8fffa" />
+                  <stop stopColor="var(--color-glow)" />
                   <stop offset="0.45" stopColor="#14b8a6" stopOpacity="0.5" />
                   <stop offset="1" stopColor="#14b8a6" stopOpacity="0.1" />
                 </linearGradient>
@@ -36,12 +36,12 @@ export function Security({ content }: { content: Content }) {
                   transform={`translate(50 50) scale(${scale}) translate(-50 -50)`}
                   stroke="url(#rim)"
                   strokeWidth={0.35}
-                  fill="#05141e"
+                  fill="var(--color-shell)"
                   fillOpacity={0.16 + i * 0.12}
                 />
               ))}
             </svg>
-            <div className="settle relative overflow-hidden rounded-[1.25rem] border border-pale/30 bg-[#07222d] shadow-[0_2.5rem_5rem_-1rem_rgb(0_0_0/0.9),0_0_60px_-12px_rgb(52_222_196/0.6)]">
+            <div data-theme="dark" className="settle relative overflow-hidden rounded-[1.25rem] border border-pale/30 bg-[#07222d] shadow-[0_2.5rem_5rem_-1rem_rgb(0_0_0/0.9),0_0_60px_-12px_rgb(52_222_196/0.6)]">
               <Shot src={details} alt={t.detailsAlt} sizes="(min-width: 48rem) 660px, 480px" className="w-[30rem] sm:w-full" />
             </div>
           </div>

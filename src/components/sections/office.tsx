@@ -58,7 +58,7 @@ export function Office({ content }: { content: Content }) {
               width="w-[46rem] sm:w-[54rem]"
               className="mt-auto ml-6 h-[33rem] sm:ml-9 sm:h-[30rem] lg:ml-11 lg:h-[30rem]"
             >
-              <div className="absolute right-5 bottom-5 w-[17.5rem] rounded-[1.1rem] border border-pale/30 bg-[#08222c] p-2 shadow-[0_2rem_4rem_-0.5rem_rgb(0_0_0/0.9),0_0_50px_-10px_rgb(52_222_196/0.6)] sm:right-8 sm:bottom-8 sm:w-[19rem] lg:max-xl:right-4 lg:max-xl:-bottom-8 lg:max-xl:w-[14.5rem]">
+              <div data-theme="dark" className="absolute right-5 bottom-5 w-[17.5rem] rounded-[1.1rem] border border-pale/30 bg-[#08222c] p-2 shadow-[0_2rem_4rem_-0.5rem_rgb(0_0_0/0.9),0_0_50px_-10px_rgb(52_222_196/0.6)] sm:right-8 sm:bottom-8 sm:w-[19rem] lg:max-xl:right-4 lg:max-xl:-bottom-8 lg:max-xl:w-[14.5rem]">
                 <Shot src={documents} alt={t.documents.detailAlt} sizes="300px" className="w-full rounded-[0.6rem]" />
               </div>
             </CloseUp>

@@ -37,7 +37,7 @@ function fill(text: string, content: Content): ReactNode[] {
         return company.kvk ?? <Missing key={i}>{missing.kvk}</Missing>;
       case "{email}":
         return site.contactEmail ? (
-          <a key={i} href={`mailto:${site.contactEmail}`} className="text-bright underline underline-offset-4">
+          <a key={i} href={`mailto:${site.contactEmail}`} className="text-accent underline underline-offset-4">
             {site.contactEmail}
           </a>
         ) : (
@@ -81,7 +81,7 @@ export function LegalPage({ content, page }: { content: Content; page: LegalName
                     {fill(block, content)}
                   </p>
                 ) : (
-                  <ul key={i} className="mt-3 grid list-disc gap-1.5 pl-5 leading-relaxed text-haze marker:text-bright">
+                  <ul key={i} className="mt-3 grid list-disc gap-1.5 pl-5 leading-relaxed text-haze marker:text-accent">
                     {block.map((item) => (
                       <li key={item}>{fill(item, content)}</li>
                     ))}
@@ -91,7 +91,7 @@ export function LegalPage({ content, page }: { content: Content; page: LegalName
             </section>
           ))}
 
-          <Link href={paths.home[content.lang]} className="mt-12 inline-flex min-h-11 items-center font-semibold text-bright underline underline-offset-4">
+          <Link href={paths.home[content.lang]} className="mt-12 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">
             {t.back}
           </Link>
         </article>

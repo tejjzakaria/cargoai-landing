@@ -46,9 +46,9 @@ function NowArtefact({ row, t }: { row: number; t: Artefacts }) {
 function WithArtefact({ row, t }: { row: number; t: Artefacts }) {
   const item = [t.openShift, t.check, t.pay][row];
   return (
-    <div className="w-full max-w-64 rounded-2xl border border-bright/45 bg-[#06202a] px-4 py-3 shadow-[0_0_40px_-6px_rgb(52_222_196/0.5)]">
+    <div className="w-full max-w-64 rounded-2xl border border-bright/45 bg-panel px-4 py-3 shadow-[0_0_40px_-6px_rgb(52_222_196/0.5)]">
       <span className="block font-semibold">{item.title}</span>
-      <span className="mt-0.5 flex items-center gap-1.5 text-bright">
+      <span className="mt-0.5 flex items-center gap-1.5 text-accent">
         <Check className="size-4" strokeWidth={2.5} />
         {item.status}
       </span>
@@ -72,18 +72,18 @@ export function Problem({ content }: { content: Content }) {
         <div className="relative mt-14 grid gap-5 lg:mt-20 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto_auto_auto] lg:gap-y-0">
           <div aria-hidden="true" className="pointer-events-none relative hidden lg:col-span-3 lg:col-start-1 lg:row-start-3 lg:block">
             <div className="absolute inset-x-[-4%] bottom-0 h-64 bg-[radial-gradient(50%_100%_at_50%_100%,rgb(52_222_196/0.34),rgb(14_124_112/0.16)_45%,transparent_75%)]" />
-            <div className="absolute inset-x-[-4%] top-0 h-72 bg-[radial-gradient(50%_100%_at_50%_0,rgb(4_60_93/0.75),transparent_75%)]" />
+            <div className="only-dark absolute inset-x-[-4%] top-0 h-72 bg-[radial-gradient(50%_100%_at_50%_0,rgb(4_60_93/0.75),transparent_75%)]" />
             <div className="absolute inset-x-[-4%] top-0 h-0.5 bg-[linear-gradient(90deg,transparent,#34dec4_18%,#d8fffa_50%,#34dec4_82%,transparent)] shadow-[0_0_24px_rgb(52_222_196/0.9)]" />
           </div>
           {t.rows.map((row, i) => (
             <div
               key={row.topic}
-              className={`${columns[i]} relative flex flex-col rounded-[1.75rem] border border-pale/13 bg-[linear-gradient(180deg,#0a1a22,#06151e_48%,#07303a)] px-6 pt-7 pb-8 lg:row-span-5 lg:row-start-1 lg:grid lg:grid-rows-subgrid lg:rounded-none lg:border-0 lg:bg-none lg:px-8 lg:py-0`}
+              className={`${columns[i]} relative flex flex-col rounded-[1.75rem] border border-pale/13 bg-[linear-gradient(180deg,var(--tile-top),var(--tile-bottom)_48%,var(--column-end,#07303a))] light:[--column-end:#e3f5f2] px-6 pt-7 pb-8 lg:row-span-5 lg:row-start-1 lg:grid lg:grid-rows-subgrid lg:rounded-none lg:border-0 lg:bg-none lg:px-8 lg:py-0`}
             >
               <div>
                 <h3 className="text-2xl font-semibold">{row.topic}</h3>
                 <p className="mt-3 text-haze">
-                  <span className="mr-1.5 font-semibold text-white">{t.nowLabel}</span>
+                  <span className="mr-1.5 font-semibold text-ink">{t.nowLabel}</span>
                   {row.now}
                 </p>
               </div>
@@ -92,13 +92,13 @@ export function Problem({ content }: { content: Content }) {
               </div>
               <div
                 aria-hidden="true"
-                className="-mx-6 h-0.5 bg-[linear-gradient(90deg,transparent,#a9f7ea,transparent)] shadow-[0_0_22px_rgb(52_222_196/0.9)] lg:invisible"
+                className="-mx-6 h-0.5 bg-[linear-gradient(90deg,transparent,var(--color-pale),transparent)] shadow-[0_0_22px_rgb(52_222_196/0.9)] lg:invisible"
               />
               <div aria-hidden="true" className="flex justify-center pt-8 pb-6 text-[0.9375rem] leading-snug lg:pt-12">
                 <WithArtefact row={i} t={t.artefacts} />
               </div>
-              <p className="text-[#dcebec]">
-                <span className="mr-1.5 font-semibold text-bright">{t.withLabel}</span>
+              <p className="text-mist">
+                <span className="mr-1.5 font-semibold text-accent">{t.withLabel}</span>
                 {row.with}
               </p>
             </div>

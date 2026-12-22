@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { Lang } from "@/config/pages";
 import type { Content } from "@/content";
 import { Logo } from "./logo";
+import { ThemeSwitch } from "./theme-switch";
 
 type Sections = Content["sections"];
 
@@ -39,7 +40,7 @@ function LanguageSwitch({ lang, label, sections, otherPage, otherSections }: { l
     <nav aria-label={label} className="glass flex shrink-0 rounded-full p-[3px]">
       {languages.map((option) =>
         option.lang === lang ? (
-          <span key={option.lang} aria-current="true" className={`${item} bg-white/15`}>
+          <span key={option.lang} aria-current="true" className={`${item} bg-ink/12`}>
             <span aria-hidden="true">{option.lang.toUpperCase()}</span>
             <span className="sr-only">{option.name}</span>
           </span>
@@ -50,7 +51,7 @@ function LanguageSwitch({ lang, label, sections, otherPage, otherSections }: { l
             hrefLang={option.lang}
             lang={option.lang}
             onClick={keepPlace}
-            className={`${item} text-haze transition-colors hover:bg-white/10 hover:text-white`}
+            className={`${item} text-haze transition-colors hover:bg-ink/8 hover:text-ink`}
           >
             <span aria-hidden="true">{option.lang.toUpperCase()}</span>
             <span className="sr-only">{option.name}</span>
@@ -98,7 +99,7 @@ export function Header({ lang, nav, common, home, sections, otherPage, otherSect
       />
       <div className="wrap relative flex h-20 items-center gap-3 lg:h-[5.5rem] xl:grid xl:grid-cols-[1fr_auto_1fr]">
         <Link href={home} aria-label={common.home} className="mr-auto shrink-0" onClick={() => setOpen(false)}>
-          <Logo on="dark" alt="" priority />
+          <Logo on="auto" alt="" priority />
         </Link>
 
         <nav aria-label={nav.label} className="glass hidden rounded-full p-1 lg:block">
@@ -107,7 +108,7 @@ export function Header({ lang, nav, common, home, sections, otherPage, otherSect
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] xl:px-5 font-medium text-[#dcebec] transition-colors hover:bg-white/10 hover:text-white focus-visible:rounded-full"
+                  className="flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] xl:px-5 font-medium text-mist transition-colors hover:bg-ink/8 hover:text-ink focus-visible:rounded-full"
                 >
                   {link.label}
                 </Link>
@@ -117,6 +118,7 @@ export function Header({ lang, nav, common, home, sections, otherPage, otherSect
         </nav>
 
         <div className="flex items-center justify-end gap-2 lg:ml-auto">
+          <ThemeSwitch labels={nav.theme} variant="icon" className="max-sm:hidden" />
           <LanguageSwitch lang={lang} label={nav.language} sections={sections} otherPage={otherPage} otherSections={otherSections} />
           <Link href={demo} className="btn btn-main hidden min-h-11 px-5 py-2 text-[0.9375rem] sm:inline-flex">
             {common.demo}
@@ -139,7 +141,7 @@ export function Header({ lang, nav, common, home, sections, otherPage, otherSect
         id="mobile-menu"
         aria-label={nav.label}
         hidden={!open}
-        className="absolute inset-x-3 top-[4.75rem] rounded-[1.75rem] border border-pale/20 bg-panel p-3 shadow-[0_30px_80px_rgb(0_0_0/0.8)] lg:hidden"
+        className="absolute inset-x-3 top-[4.75rem] rounded-[1.75rem] border border-pale/20 bg-panel p-3 shadow-[0_30px_80px_var(--drop)] lg:hidden"
       >
         <ul>
           {links.map((link) => (
@@ -147,12 +149,15 @@ export function Header({ lang, nav, common, home, sections, otherPage, otherSect
               <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-14 items-center rounded-2xl px-4 text-lg font-medium hover:bg-white/8"
+                className="flex min-h-14 items-center rounded-2xl px-4 text-lg font-medium hover:bg-ink/8"
               >
                 {link.label}
               </Link>
             </li>
           ))}
+          <li>
+            <ThemeSwitch labels={nav.theme} variant="row" />
+          </li>
           <li className="pt-3">
             <Link href={demo} onClick={() => setOpen(false)} className="btn btn-main w-full">
               {common.demo}

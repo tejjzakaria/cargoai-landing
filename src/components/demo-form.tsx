@@ -58,7 +58,7 @@ export function DemoForm({ t, lang }: { t: Content["demo"]; lang: Lang }) {
   if (state.status === "sent") {
     return (
       <div ref={message} tabIndex={-1} role="status" className="self-center p-7 sm:p-11">
-        <CircleCheck aria-hidden className="size-10 text-bright" />
+        <CircleCheck aria-hidden className="size-10 text-accent" />
         <p className="mt-4 text-2xl font-semibold tracking-tight">{t.successTitle}</p>
         <p className="lead mt-2 text-haze">{t.successText}</p>
       </div>
@@ -67,7 +67,7 @@ export function DemoForm({ t, lang }: { t: Content["demo"]; lang: Lang }) {
 
   const hasErrors = Object.keys(errors).length > 0;
   const control =
-    "w-full min-h-13 rounded-xl border border-[#58747e] bg-[#0b2530] px-4 py-2.5 text-white transition-colors hover:border-bright aria-invalid:border-2 aria-invalid:border-danger";
+    "w-full min-h-13 rounded-xl border border-field-edge bg-field px-4 py-2.5 text-ink transition-colors hover:border-bright aria-invalid:border-2 aria-invalid:border-danger";
 
   const describe = (field: DemoField) =>
     [errors[field] && `${field}-error`, field === "message" && "message-hint"].filter(Boolean).join(" ") || undefined;
@@ -91,7 +91,7 @@ export function DemoForm({ t, lang }: { t: Content["demo"]; lang: Lang }) {
       className="relative p-6 sm:p-9 lg:p-11"
     >
       {state.status === "failed" && !hasErrors && !pending && (
-        <div ref={message} tabIndex={-1} role="alert" className="mb-6 flex gap-3 rounded-xl border border-danger/50 bg-[#3a1620] p-4 text-[#ffd9de]">
+        <div ref={message} tabIndex={-1} role="alert" className="mb-6 flex gap-3 rounded-xl border border-danger/50 bg-alert p-4 text-alert-ink">
           <CircleAlert aria-hidden className="mt-0.5 size-5 shrink-0" />
           <div>
             <p className="font-semibold">{t.failTitle}</p>
@@ -158,7 +158,7 @@ export function DemoForm({ t, lang }: { t: Content["demo"]; lang: Lang }) {
       </button>
       <p className="mt-4 text-[0.9375rem] text-haze">
         {t.privacyBefore}
-        <a href={legalLinks[lang].privacy} className="font-medium text-bright underline underline-offset-2">
+        <a href={legalLinks[lang].privacy} className="font-medium text-accent underline underline-offset-2">
           {t.privacyLink}
         </a>
         {t.privacyAfter}

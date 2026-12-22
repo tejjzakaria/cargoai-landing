@@ -29,7 +29,7 @@ export function DriverApp({ content }: { content: Content }) {
               </div>
               <div className={`max-w-[19rem] max-lg:text-center lg:max-w-[16rem] ${i === 0 ? "lg:pt-2 lg:text-right xl:pt-16" : "xl:pt-4"}`}>
                 <h3 className="text-2xl font-semibold lg:text-[1.75rem]">{phone.title}</h3>
-                <p className="mt-2 text-[#cfe0e3]">{phone.text}</p>
+                <p className="mt-2 text-mist">{phone.text}</p>
               </div>
             </div>
           ))}

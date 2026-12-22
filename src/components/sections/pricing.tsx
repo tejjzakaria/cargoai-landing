@@ -83,7 +83,7 @@ export function Pricing({ content }: { content: Content }) {
               return (
                 <li key={card.title} className="relative flex lg:row-span-3 lg:grid lg:grid-rows-subgrid">
                   {i > 0 && (
-                    <span className="absolute top-0 left-1/2 z-10 grid size-11 -translate-x-1/2 -translate-y-[calc(50%+0.75rem)] place-items-center rounded-full bg-bright text-navy shadow-[0_0_0_6px_#06151e,0_0_30px_rgb(52_222_196/0.7)] lg:top-1/2 lg:left-0 lg:-translate-x-[calc(50%+0.75rem)] lg:-translate-y-1/2">
+                    <span className="absolute top-0 left-1/2 z-10 grid size-11 -translate-x-1/2 -translate-y-[calc(50%+0.75rem)] place-items-center rounded-full bg-bright text-navy shadow-[0_0_0_6px_var(--color-page),0_0_30px_rgb(52_222_196/0.7)] lg:top-1/2 lg:left-0 lg:-translate-x-[calc(50%+0.75rem)] lg:-translate-y-1/2">
                       <Plus aria-hidden className="size-5" strokeWidth={2.75} />
                       <span className="sr-only">{t.plus}</span>
                     </span>
@@ -95,7 +95,7 @@ export function Pricing({ content }: { content: Content }) {
                     {/* Three rows, lined up across the cards so the amounts sit at one height */}
                     <div>
                       <div className="flex items-center justify-between gap-4">
-                        <span className="hex grid size-12 place-items-center bg-bright/15 text-bright">
+                        <span className="hex grid size-12 place-items-center bg-bright/15 text-accent">
                           <Icon aria-hidden className="size-[1.35rem]" />
                         </span>
                         <span className="text-sm text-haze">
@@ -119,7 +119,7 @@ export function Pricing({ content }: { content: Content }) {
                       <ul role="list" className="mt-4 grid gap-3">
                         {card.items.map((item) => (
                           <li key={item} className="flex gap-3 text-[0.9375rem] leading-snug">
-                            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-bright" strokeWidth={3} />
+                            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={3} />
                             {item}
                           </li>
                         ))}
@@ -134,7 +134,7 @@ export function Pricing({ content }: { content: Content }) {
           {/* The sum for one company size, next to the way to get the real price */}
           <div className="glass relative mt-6 grid gap-10 rounded-[1.75rem] bg-panel/85 p-7 sm:p-9 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
             <div>
-              <p className="text-[0.9375rem] font-semibold text-bright">{t.example.title}</p>
+              <p className="text-[0.9375rem] font-semibold text-accent">{t.example.title}</p>
               <h3 className="mt-2 text-[1.375rem] leading-snug font-semibold">{n(t.example.lead)}</h3>
               <dl className="mt-6 border-t border-pale/12 tabular-nums">
                 {[

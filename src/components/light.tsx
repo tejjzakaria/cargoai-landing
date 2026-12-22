@@ -15,7 +15,7 @@ const vertex = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`
 
 const fragment = `
 precision highp float;
-uniform vec2 r; uniform float t; uniform float mode; uniform float bar; uniform float line;
+uniform vec2 r; uniform float t; uniform float mode; uniform float bar; uniform float line; uniform float light;
 
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){
@@ -87,7 +87,13 @@ vec3 horizon(vec2 uv){
 void main(){
   vec2 uv = gl_FragCoord.xy / r;
   vec3 col = mode < .5 ? curtain(uv) : horizon(uv);
-  col += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) * .032;
+  if (light > .5) {
+    // Light theme: the same light, as teal on a pale page instead of light on a dark one.
+    vec3 add = max(col - page, vec3(0.));
+    float k = 1. - exp(-dot(add, vec3(.12, .62, .18)) * 2.);
+    col = mix(vec3(.953, .973, .973), vec3(.20, .76, .69), k * .85);
+  }
+  col += (hash(gl_FragCoord.xy + fract(t) * 61.) - .5) * (light > .5 ? .018 : .032);
   gl_FragColor = vec4(col, 1.);
 }`;
 
@@ -124,6 +130,9 @@ export function Light({ mode, line = 0.4, className = "" }: { mode: keyof typeof
     gl.uniform1f(uniform("mode"), modes[mode]);
     gl.uniform1f(uniform("line"), line);
     const bar = uniform("bar");
+    const light = uniform("light");
+    const setTheme = () => gl.uniform1f(light, document.documentElement.dataset.theme === "light" ? 1 : 0);
+    setTheme();
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -162,6 +171,12 @@ export function Light({ mode, line = 0.4, className = "" }: { mode: keyof typeof
       visible = entry.isIntersecting;
       update();
     });
+    // Redraw at once when the visitor switches the theme.
+    const themeChange = new MutationObserver(() => {
+      setTheme();
+      draw(performance.now());
+    });
+    themeChange.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     resize.observe(canvas);
     inView.observe(canvas);
     document.addEventListener("visibilitychange", update);
@@ -170,6 +185,7 @@ export function Light({ mode, line = 0.4, className = "" }: { mode: keyof typeof
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
+      themeChange.disconnect();
       inView.disconnect();
       document.removeEventListener("visibilitychange", update);
       still.removeEventListener("change", update);

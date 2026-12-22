@@ -17,13 +17,13 @@ export function Hero({ content }: { content: Content }) {
     <section className="relative isolate overflow-hidden">
       <Light mode="curtain" className="-z-10 h-[62rem] max-md:h-[52rem]" />
       <div className="wrap pt-32 text-center lg:pt-[8.5rem]">
-        <p className="mx-auto w-fit rounded-full border border-bright/25 bg-[#062129]/85 px-4 py-1.5 text-[0.9375rem] font-medium text-bright">
+        <p className="mx-auto w-fit rounded-full border border-bright/25 bg-panel/85 px-4 py-1.5 text-[0.9375rem] font-medium text-accent">
           {hero.badge}
         </p>
         <h1 className="mx-auto mt-6 max-w-[17ch] lg:max-w-none">
           <span className="lg:block">{first}</span> <span className="lg:block">{rest.join(" ")}</span>
         </h1>
-        <p className="lead mx-auto mt-6 max-w-[47ch] text-[#e0eeee]">{hero.lead}</p>
+        <p className="lead mx-auto mt-6 max-w-[47ch] text-mist">{hero.lead}</p>
         <div className="mt-9 flex flex-col items-center justify-center gap-6 sm:flex-row">
           <LitButton href={`#${content.sections.demo}`}>{common.demo}</LitButton>
           <a href={`#${content.sections.day}`} className="btn btn-glass min-h-[3.75rem] px-7">

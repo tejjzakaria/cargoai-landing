@@ -21,11 +21,11 @@ export async function Footer({ content, page = "home" }: { content: Content; pag
   const home = paths.home[content.lang];
   const legal = legalLinks[content.lang];
   const year = await currentYear();
-  const link = "inline-flex min-h-11 items-center gap-2 text-haze transition-colors duration-150 hover:text-white";
-  const heading = "mb-3 text-[0.8125rem] font-semibold tracking-[0.12em] text-pale uppercase";
+  const link = "inline-flex min-h-11 items-center gap-2 text-haze transition-colors duration-150 hover:text-ink";
+  const heading = "mb-3 text-[0.8125rem] font-semibold tracking-[0.12em] text-pale uppercase light:text-accent";
 
   return (
-    <footer className="relative isolate overflow-hidden border-t border-pale/10 bg-[#041017]">
+    <footer className="relative isolate overflow-hidden border-t border-pale/10 bg-sunk">
       {/* A line of light along the top edge, and its glow */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgb(52_222_196/0.75),transparent)]" />
       <div
@@ -36,7 +36,7 @@ export async function Footer({ content, page = "home" }: { content: Content; pag
       <div className="wrap">
         <div className="grid gap-14 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-20 lg:py-20">
           <div>
-            <Logo on="dark" />
+            <Logo on="auto" />
             <p className="mt-6 max-w-[38ch] leading-relaxed text-haze">{t.tagline}</p>
 
             <div className="glass mt-8 max-w-[26rem] rounded-2xl bg-panel/60 p-6">
@@ -44,15 +44,15 @@ export async function Footer({ content, page = "home" }: { content: Content; pag
               <p className="mt-1 text-[0.9375rem] text-haze">{t.contactText}</p>
               <ul role="list" className="mt-4 grid gap-1">
                 <li>
-                  <a className={`${link} text-white`} href={`mailto:${site.contactEmail}`}>
-                    <Mail aria-hidden className="size-[1.1rem] text-bright" />
+                  <a className={`${link} text-ink`} href={`mailto:${site.contactEmail}`}>
+                    <Mail aria-hidden className="size-[1.1rem] text-accent" />
                     <span className="sr-only">{t.email}: </span>
                     {site.contactEmail}
                   </a>
                 </li>
                 <li>
-                  <a className={`${link} text-white`} href={`tel:${site.contactPhone.replace(/[^+\d]/g, "")}`}>
-                    <Phone aria-hidden className="size-[1.1rem] text-bright" />
+                  <a className={`${link} text-ink`} href={`tel:${site.contactPhone.replace(/[^+\d]/g, "")}`}>
+                    <Phone aria-hidden className="size-[1.1rem] text-accent" />
                     <span className="sr-only">{t.phone}: </span>
                     {site.contactPhone}
                   </a>
@@ -122,7 +122,7 @@ export async function Footer({ content, page = "home" }: { content: Content; pag
             const Icon = factIcons[i];
             return (
               <li key={fact} className="flex items-center gap-3 text-[0.9375rem]">
-                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-bright/25 bg-bright/10 text-bright">
+                <span className="grid size-9 shrink-0 place-items-center rounded-full border border-bright/25 bg-bright/10 text-accent">
                   <Icon aria-hidden className="size-[1.05rem]" />
                 </span>
                 {fact}
@@ -150,13 +150,13 @@ export async function Footer({ content, page = "home" }: { content: Content; pag
                 {(["nl", "en"] as const).map((lang) =>
                   lang === content.lang ? (
                     <li key={lang}>
-                      <span aria-current="page" className="inline-flex min-h-9 items-center rounded-full bg-pale/12 px-3.5 font-semibold text-white">
+                      <span aria-current="page" className="inline-flex min-h-9 items-center rounded-full bg-ink/10 px-3.5 font-semibold text-ink">
                         {languageNames[lang]}
                       </span>
                     </li>
                   ) : (
                     <li key={lang}>
-                      <a href={paths[page][otherLang(content.lang)]} hrefLang={lang} lang={lang} className="inline-flex min-h-9 items-center rounded-full px-3.5 hover:text-white">
+                      <a href={paths[page][otherLang(content.lang)]} hrefLang={lang} lang={lang} className="inline-flex min-h-9 items-center rounded-full px-3.5 hover:text-ink">
                         {languageNames[lang]}
                       </a>
                     </li>

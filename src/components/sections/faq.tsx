@@ -16,11 +16,11 @@ export function Faq({ content }: { content: Content }) {
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-5 rounded-[1.5rem] py-4 pr-4 pl-6 text-lg leading-snug font-semibold focus-visible:rounded-[1.5rem] [&::-webkit-details-marker]:hidden">
                 {item.q}
-                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-pale/20 bg-page/50 text-bright group-hover:border-bright">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full border border-pale/20 bg-page/50 text-accent group-hover:border-bright">
                   <Plus aria-hidden className="size-5 transition-transform duration-200 group-open:rotate-45" />
                 </span>
               </summary>
-              <p className="max-w-[64ch] px-6 pb-6 text-[#cfe0e3]">{item.a}</p>
+              <p className="max-w-[64ch] px-6 pb-6 text-mist">{item.a}</p>
             </details>
           ))}
         </div>

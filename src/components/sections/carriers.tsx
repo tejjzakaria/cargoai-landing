@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Content } from "@/content";
 
 /**
- * The carriers' own logos, in the versions for dark backgrounds (public/carriers).
+ * The carriers' own logos (public/carriers): versions with white text for the dark theme, full colour for the light theme.
  * Heights differ per logo so they look equally large. CargoAI is not a partner of these companies: see the footer.
  */
 const logos = [
@@ -21,14 +21,21 @@ export function Carriers({ content }: { content: Content }) {
         <ul role="list" className="mx-auto mt-8 flex max-w-[60rem] flex-wrap items-center justify-center gap-x-12 gap-y-8 md:justify-between">
           {logos.map((logo) => (
             <li key={logo.file}>
-              <Image
-                src={`/carriers/${logo.file}.svg`}
-                alt={logo.name}
-                width={logo.width}
-                height={logo.height}
-                unoptimized
-                className={`w-auto opacity-90 ${logo.className}`}
-              />
+              {/* White text on the dark theme, the carriers' own colours on the light theme */}
+              {[
+                { file: logo.file, theme: "only-dark opacity-90" },
+                { file: `${logo.file}-colour`, theme: "only-light" },
+              ].map((version) => (
+                <Image
+                  key={version.file}
+                  src={`/carriers/${version.file}.svg`}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  unoptimized
+                  className={`w-auto ${version.theme} ${logo.className}`}
+                />
+              ))}
             </li>
           ))}
         </ul>
