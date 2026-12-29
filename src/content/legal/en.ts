@@ -78,7 +78,7 @@ export const legalEn: LegalTexts = {
   },
 
   terms: {
-    updated: "18 December 2026",
+    updated: "29 December 2026",
     intro: "These terms apply to the use of CargoAI by companies. They are short and written in plain language.",
     sections: [
       {
@@ -132,14 +132,16 @@ export const legalEn: LegalTexts = {
       {
         heading: "8. Prices and payment",
         blocks: [
-          "The price consists of a fixed amount per month, an amount per driver per month and AI credit, as stated in the quote. All amounts exclude VAT.",
-          "We invoice monthly in advance. We count the number of drivers at the start of the month. The customer buys AI credit in bundles; unused credit is not refunded. The customer pays invoices within 14 days.",
+          "The price depends on the chosen plan. It consists of a fixed amount per month, an amount per working driver per month and one-off setup costs, as stated in the quote. The customer pays for at least 15 drivers. All amounts exclude VAT.",
+          "We invoice monthly in advance. We count the number of working drivers at the start of the month. A customer who pays a year upfront gets 10% off. The customer pays invoices within 14 days.",
+          "Every plan includes a number of AI credits per driver. We charge extra credits individually, up to the maximum the customer sets. At that maximum the AI stops and the rest of CargoAI keeps working. Unused credits are not refunded.",
           "If our prices change, we announce this at least 30 days in advance. The customer may then end the agreement on the date the new price starts.",
         ],
       },
       {
         heading: "9. Term and ending the agreement",
         blocks: [
+          "Before choosing a plan, the customer can work with the Complete plan for 14 days, with 200 AI credits. The agreement starts when the customer then chooses a plan.",
           "The agreement runs month by month, unless we agree otherwise. Either party can end it with one month's notice.",
           "After the agreement ends, the customer can download its data for another 30 days. After that we delete it, unless the law requires us to keep it longer.",
         ],

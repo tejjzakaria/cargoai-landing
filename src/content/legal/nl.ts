@@ -80,7 +80,7 @@ export const legalNl: LegalTexts = {
   },
 
   terms: {
-    updated: "18 december 2026",
+    updated: "29 december 2026",
     intro: "Deze voorwaarden gelden voor het gebruik van CargoAI door bedrijven. Ze zijn kort en in gewone taal geschreven.",
     sections: [
       {
@@ -136,14 +136,16 @@ export const legalNl: LegalTexts = {
       {
         heading: "8. Prijzen en betaling",
         blocks: [
-          "De prijs bestaat uit een vast bedrag per maand, een bedrag per chauffeur per maand en AI-tegoed, zoals in de offerte staat. Alle bedragen zijn exclusief btw.",
-          "We factureren per maand vooraf. Het aantal chauffeurs tellen we aan het begin van de maand. AI-tegoed koopt de klant in bundels; ongebruikt tegoed wordt niet terugbetaald. Facturen betaalt de klant binnen 14 dagen.",
+          "De prijs hangt af van het gekozen pakket. Hij bestaat uit een vast bedrag per maand, een bedrag per werkende chauffeur per maand en eenmalige kosten voor het inrichten, zoals in de offerte staat. De klant betaalt voor minimaal 15 chauffeurs. Alle bedragen zijn exclusief btw.",
+          "We factureren per maand vooraf. Het aantal werkende chauffeurs tellen we aan het begin van de maand. Betaalt de klant een jaar vooraf, dan krijgt hij 10% korting. Facturen betaalt de klant binnen 14 dagen.",
+          "In elk pakket zit een aantal AI-credits per chauffeur. Extra credits rekenen we af per stuk, tot het maximum dat de klant zelf instelt. Is dat maximum bereikt, dan stopt de AI en werkt de rest van CargoAI door. Ongebruikte credits worden niet terugbetaald.",
           "Veranderen onze prijzen, dan melden we dat minstens 30 dagen van tevoren. De klant mag de overeenkomst dan opzeggen tegen de datum waarop de nieuwe prijs ingaat.",
         ],
       },
       {
         heading: "9. Duur en opzeggen",
         blocks: [
+          "Voordat de klant een pakket kiest, kan hij 14 dagen met het pakket Complete werken, met 200 AI-credits. De overeenkomst begint als de klant daarna een pakket kiest.",
           "De overeenkomst loopt per maand, tenzij we iets anders afspreken. Beide partijen kunnen opzeggen met een opzegtermijn van een maand.",
           "Na het einde van de overeenkomst kan de klant zijn gegevens nog 30 dagen downloaden. Daarna verwijderen we ze, tenzij de wet ons verplicht ze langer te bewaren.",
         ],

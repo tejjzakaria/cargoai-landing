@@ -302,6 +302,46 @@
 }
 
 /* The hexagon from the logo, used only as a marker */
+/* A range input with a thick track, filled up to --fill */
+@utility slider {
+  height: 2.75rem;
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  background: transparent;
+  &::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-bright) var(--fill), var(--color-field-edge) var(--fill));
+  }
+  &::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-bright) var(--fill), var(--color-field-edge) var(--fill));
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -0.625rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 0.45rem solid var(--color-bright);
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 0 24px rgb(52 222 196 / 0.6);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    border: 0.45rem solid var(--color-bright);
+    background: var(--color-navy);
+    box-shadow: 0 0 0 1px var(--color-accent), 0 0 24px rgb(52 222 196 / 0.6);
+  }
+  &:focus-visible {
+    border-radius: 999px;
+  }
+}
 @utility hex {
   clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
 }

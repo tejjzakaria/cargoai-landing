@@ -38,7 +38,8 @@ Copy `.env.example` to `.env.local`.
   `DEMO_FORM_TOKEN` is sent along as a bearer token. With neither setting, visitors see the error message.
 - `NEXT_PUBLIC_*`: site address, sign-in link, contact details and legal pages. The real values are the defaults, so
   these are only needed to change them. They are read at build time, so rebuild after changing them.
-- Prices: `src/config/prices.ts`.
+- Prices of the plans: `src/config/prices.ts`. What is in each plan: `pricing.plans` in the content files. The terms name
+  the 15-driver minimum, the 14-day trial and the yearly discount too.
 - opscargo.nl and the www addresses forward to opscargo.ai (`next.config.ts`). Point all domains at the same hosting.
 
 ## Before going live
